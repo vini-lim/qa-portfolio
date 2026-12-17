@@ -78,7 +78,7 @@ O sistema deve exibir mensagem de erro em todos os campos obrigatórios,
 impedindo a criação da conta.
 
 **Resultado Obtido:**  
-O sistema exibiu mensagem de campo obrigatório em E-mail , Senha e Confirmação de senha que estavam em branco, o campo Nome não exibiu a mensagem, sem prosseguir com o cadastro.
+O sistema exibiu mensagem de campo obrigatório em E-mail , Senha e Confirmação de senha que estavam em branco, sem autorizar o cadastro.
 
 **Status:** Passou
 
