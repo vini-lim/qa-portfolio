@@ -57,8 +57,8 @@ principais funcionalidades do sistema se comportem conforme esperado.
 | **URL** | https://www.saucedemo.com |
 | **Navegador (local)** | Google Chrome v146 |
 | **Navegador (CI/CD)** | Google Chrome (ubuntu-latest) |
-| **Framework** | Cypress v15.12.0 |
-| **Node.js** | v22 |
+| **Framework** | Cypress v15.21.2 |
+| **Node.js** | v24 |
 | **Sistema Operacional** | Windows 11 (local) / Ubuntu (CI/CD) |
 
 ---
