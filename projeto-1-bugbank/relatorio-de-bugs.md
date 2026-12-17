@@ -73,3 +73,32 @@ Print do extrato sem o tipo da transação:
 **Ambiente:**  
 - Navegador: Google Chrome (aba anônima)
 - Sistema: BugBank (https://bugbank.netlify.app)
+
+
+---
+
+## BUG-003 | Campo Nome em branco não exibe mensagem de campo obrigatório
+
+**ID do Caso de Teste relacionado:** CT-004  
+**Severidade:** Baixa  
+**Prioridade:** Média  
+
+**Pré-condições:**  
+Estar na tela de cadastro do BugBank.
+
+**Base para o teste:**  
+Assunção de Requisito — nome, e-mail, senha e confirmação de senha são obrigatórios.
+
+**Passos para reprodução:**
+1. Deixar todos os campos do cadastro em branco.
+2. Clicar em "Cadastrar".
+
+**Resultado Esperado:**  
+Os quatro campos devem exibir mensagem de campo obrigatório.
+
+**Resultado Obtido:**  
+E-mail, Senha e Confirmação de senha exibem a mensagem. O campo Nome não exibe.
+
+**Ambiente:**  
+- Navegador: Google Chrome (aba anônima)
+- Sistema: BugBank (https://bugbank.netlify.app)

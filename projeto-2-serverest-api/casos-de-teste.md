@@ -1,4 +1,4 @@
-# Casos de Teste — ServerRest API
+# Casos de Teste — ServeRest API
 
 > **Ambiente:** `http://localhost:3000`  
 > **Técnicas utilizadas:** Equivalence Partitioning (EP), Negative Testing, Validação de Headers
@@ -28,7 +28,7 @@
 
 ### Pré-condição
 
-API ServerRest rodando em `http://localhost:3000`
+API ServeRest rodando em `http://localhost:3000`
 
 ### Passos
 
@@ -52,7 +52,7 @@ API ServerRest rodando em `http://localhost:3000`
       "nome": "Fulano da Silva",
       "email": "fulano@example.com",
       "password": "123456",
-      "administrador": true
+      "administrador": "true"
     }
   ]
 }
@@ -89,7 +89,7 @@ pm.test("Response contém 'usuarios' e 'quantidade'", function () {
 
 ### Pré-condição
 
-API ServerRest rodando em `http://localhost:3000`
+API ServeRest rodando em `http://localhost:3000`
 
 ### Passos
 
@@ -104,7 +104,7 @@ API ServerRest rodando em `http://localhost:3000`
   "nome": "João Silva",
   "email": "joao@example.com",
   "password": "senha123",
-  "administrador": false
+  "administrador": "false"
 }
 ```
 
@@ -154,7 +154,7 @@ pm.test("Message contém sucesso", function () {
 
 ### Pré-condição
 
-API ServerRest rodando em `http://localhost:3000`
+API ServeRest rodando em `http://localhost:3000`
 
 ### Passos
 
@@ -168,7 +168,7 @@ API ServerRest rodando em `http://localhost:3000`
 {
   "nome": "Maria Santos",
   "password": "senha456",
-  "administrador": true
+  "administrador": "true"
 }
 ```
 
@@ -217,7 +217,7 @@ pm.test("Erro menciona 'email'", function () {
 
 ### Pré-condição
 
-API ServerRest rodando em `http://localhost:3000` com usuários de diferentes tipos cadastrados
+API ServeRest rodando em `http://localhost:3000` com usuários de diferentes tipos cadastrados
 
 ### Passos
 
@@ -227,7 +227,7 @@ API ServerRest rodando em `http://localhost:3000` com usuários de diferentes ti
 ### Resultado Esperado
 
 - Status Code: `200 OK`
-- Array contém **apenas** usuários com `administrador: true`
+- Array contém **apenas** usuários com `administrador: "true"`
 
 ### Response Esperado
 
@@ -240,7 +240,7 @@ API ServerRest rodando em `http://localhost:3000` com usuários de diferentes ti
       "nome": "Fulano da Silva",
       "email": "fulano@example.com",
       "password": "123456",
-      "administrador": true
+      "administrador": "true"
     }
   ]
 }
@@ -261,7 +261,7 @@ pm.test("Status code é 200", function () {
 pm.test("Todos usuarios têm administrador=true", function () {
     var jsonData = pm.response.json();
     jsonData.usuarios.forEach(function(usuario) {
-        pm.expect(usuario.administrador).to.be.true;
+        pm.expect(usuario.administrador).to.eql("true");
     });
 });
 ```
@@ -278,7 +278,7 @@ pm.test("Todos usuarios têm administrador=true", function () {
 
 ### Pré-condição
 
-API ServerRest rodando em `http://localhost:3000` com ao menos um usuário cadastrado
+API ServeRest rodando em `http://localhost:3000` com ao menos um usuário cadastrado
 
 ### Passos
 
@@ -293,7 +293,7 @@ API ServerRest rodando em `http://localhost:3000` com ao menos um usuário cadas
   "nome": "João Silva Atualizado",
   "email": "joao.novo@example.com",
   "password": "novasenha123",
-  "administrador": true
+  "administrador": "true"
 }
 ```
 
@@ -341,7 +341,7 @@ pm.test("Message contém 'alterado com sucesso'", function () {
 
 ### Pré-condição
 
-API ServerRest rodando em `http://localhost:3000` com ao menos um usuário cadastrado
+API ServeRest rodando em `http://localhost:3000` com ao menos um usuário cadastrado
 
 ### Passos
 
@@ -391,7 +391,7 @@ pm.test("Message contém 'excluído'", function () {
 
 ### Pré-condição
 
-API ServerRest rodando em `http://localhost:3000`
+API ServeRest rodando em `http://localhost:3000`
 
 ### Passos
 
@@ -431,11 +431,11 @@ pm.test("Status code é 405", function () {
 });
 ```
 
-### Bug Encontrado
+### Observação
 
-> ⚠️ **BUG:** O método `PATCH` não é suportado pelo endpoint `/usuarios/{_id}`. Caso seja necessária a atualização parcial de um recurso, deve-se utilizar o método `PUT`.
+> ⚠️ **Limitação conhecida:** O método `PATCH` não é suportado pelo endpoint `/usuarios/{_id}`. Caso seja necessária a atualização parcial de um recurso, deve-se utilizar o método `PUT`.
 
-### Status: ✅ PASSOU (Bug encontrado)
+### Status: ✅ PASSOU
 
 ---
 
@@ -447,7 +447,7 @@ pm.test("Status code é 405", function () {
 
 ### Pré-condição
 
-API ServerRest rodando em `http://localhost:3000`
+API ServeRest rodando em `http://localhost:3000`
 
 ### Passos
 

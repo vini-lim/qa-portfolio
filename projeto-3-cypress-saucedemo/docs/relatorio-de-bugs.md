@@ -46,9 +46,38 @@ Nenhum workaround disponível para o usuário final.
 
 ---
 
-## BUG-002 | cy.type() não aceita string vazia no campo CEP
+## Observações técnicas da automação
 
-**ID do Cenário relacionado:** CT-011
-**Severidade:** 🔵 Baixa
-**Prioridade:** 🔵 Baixa
-**Data de Descoberta:*
+Os itens abaixo não são defeitos do SauceDemo. São comportamentos que exigiram
+ajuste no código dos testes.
+
+### OBS-001 | `cy.type()` não aceita string vazia
+
+**Cenário relacionado:** CT-011
+
+O Cypress gera erro quando `cy.type()` recebe uma string vazia. Isso impedia
+testar o checkout com o CEP em branco.
+
+**Ajuste:** o método `preencherDados()`, em `CheckoutPage.js`, só digita no campo
+quando existe valor. Com o CEP vazio, o campo fica intocado e o teste valida a
+mensagem "Postal Code is required".
+
+### OBS-002 | `/inventory.html` responde 404 no acesso direto
+
+**Cenário relacionado:** CT-013
+
+Ao acessar a rota diretamente após o logout, o servidor responde com status 404.
+Por padrão, `cy.visit()` falha nesse caso, mesmo que a aplicação redirecione para
+o login.
+
+**Ajuste:** uso de `failOnStatusCode: false` no `cy.visit()`. O teste valida o que
+importa para o usuário: o retorno à tela de login.
+
+---
+
+## Resumo
+
+| Item | Total |
+|---|---|
+| Bugs da aplicação | 1 |
+| Observações técnicas | 2 |

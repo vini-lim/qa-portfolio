@@ -2,11 +2,9 @@
 
 [![Cypress Tests](https://github.com/vini-lim/qa-portfolio/actions/workflows/cypress.yml/badge.svg)](https://github.com/vini-lim/qa-portfolio/actions/workflows/cypress.yml)
 
-Profissional em transição para QA, buscando oportunidade como
-Analista de Qualidade. Portfólio com projetos práticos em testes
-manuais, API e automação E2E — construindo base técnica sólida
-através de processos reais de garantia de qualidade, do planejamento
-à documentação de defeitos.
+QA Júnior com 3 anos de experiência em criação de sites e 1 ano em
+marketing digital. Aqui estão meus projetos práticos de testes manuais,
+API e automação E2E, do planejamento à documentação de defeitos.
 
 ---
 
@@ -24,7 +22,7 @@ e documentação profissional.
 | **Tipo** | Testes Manuais |
 | **Técnicas** | Equivalence Partitioning, Boundary Value Analysis |
 | **Casos de Teste** | 10 |
-| **Bugs Encontrados** | 2 |
+| **Bugs Encontrados** | 3 |
 
 ---
 
@@ -40,8 +38,8 @@ automatizadas e documentação completa.
 | **Tipo** | Testes de API |
 | **Ferramentas** | Postman, Newman |
 | **Casos de Teste** | 8 |
-| **Assertions** | 20+ |
-| **Bugs Encontrados** | 1 |
+| **Assertions** | 23, todas passando no Newman |
+| **Limitações Documentadas** | 1 |
 
 ---
 

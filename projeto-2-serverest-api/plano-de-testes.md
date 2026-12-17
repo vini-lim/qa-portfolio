@@ -1,10 +1,10 @@
-# Plano de Testes — ServerRest API
+# Plano de Testes — ServeRest API
 
 ---
 
 ## 1. Objetivo
 
-Validar a API REST ServerRest através de testes manuais no Postman, identificando defeitos de funcionalidade, validação de dados e tratamento de erros. Documentar comportamentos esperados vs. obtidos em requisições HTTP.
+Validar a API REST ServeRest através de testes manuais no Postman, identificando defeitos de funcionalidade, validação de dados e tratamento de erros. Documentar comportamentos esperados vs. obtidos em requisições HTTP.
 
 ---
 
@@ -27,15 +27,14 @@ Validar a API REST ServerRest através de testes manuais no Postman, identifican
 - Testes de segurança (SQL Injection, XSS, etc.)
 - Testes de autenticação avançada
 - Testes de produtos e carrinho
-- `GET /usuarios/{_id}` — endpoint não suportado pelo ServerRest
-- `404 Not Found` — status code não provocável via `/usuarios` no ServerRest
+- `404 Not Found` — a API responde `400` quando o ID não existe
 
 ---
 
 ## 3. Recursos de Teste
 
 - **Ferramenta:** Postman (testes manuais e assertions)
-- **API:** ServerRest (`http://localhost:3000`)
+- **API:** ServeRest (`http://localhost:3000`)
 - **Navegador:** Qualquer um (para acessar a documentação)
 - **Dados:** Usuários cadastrados manualmente
 
@@ -49,7 +48,7 @@ Validar a API REST ServerRest através de testes manuais no Postman, identifican
 - **Positive Testing:** Fluxos felizes (`200 OK`, `201 Created`)
 - **Negative Testing:** Erros esperados (`400 Bad Request`, `405 Method Not Allowed`)
 
-> **Nota:** Boundary Value Analysis (BVA) foi previsto inicialmente, porém não foi aplicado. O ServerRest não suporta busca por ID (`GET /usuarios/{_id}`) nem retorna `404 Not Found` no recurso `/usuarios`, o que inviabilizou a execução de testes de valor limite neste contexto.
+> **Nota:** BVA foi previsto inicialmente, mas não foi aplicado neste ciclo. Para um ID inexistente, `GET /usuarios/{_id}` retorna `400 Bad Request` com a mensagem "Usuário não encontrado", e não `404`.
 
 ### Tipos de teste
 
@@ -62,7 +61,7 @@ Validar a API REST ServerRest através de testes manuais no Postman, identifican
 
 ## 5. Critérios de Entrada
 
-- ServerRest rodando em `http://localhost:3000`
+- ServeRest rodando em `http://localhost:3000`
 - Postman instalado e configurado
 - Conexão com a API funcionando
 
@@ -87,7 +86,7 @@ Validar a API REST ServerRest através de testes manuais no Postman, identifican
 
 ## 8. Assunções de Requisitos
 
-Como o ServerRest é uma API de demonstração sem SRS formal, as seguintes assunções foram adotadas com base no comportamento observado durante a execução dos testes.
+Como o ServeRest é uma API de demonstração sem SRS formal, as seguintes assunções foram adotadas com base no comportamento observado durante a execução dos testes.
 
 ### Endpoints suportados
 
@@ -95,7 +94,7 @@ Como o ServerRest é uma API de demonstração sem SRS formal, as seguintes assu
 |----------|--------|-----------|
 | `/usuarios` | `GET` | ✅ Sim |
 | `/usuarios` | `POST` | ✅ Sim |
-| `/usuarios/{_id}` | `GET` | ❌ Não suportado pelo ServerRest |
+| `/usuarios/{_id}` | `GET` | ✅ Sim |
 | `/usuarios/{_id}` | `PUT` | ✅ Sim |
 | `/usuarios/{_id}` | `DELETE` | ✅ Sim |
 | `/usuarios/{_id}` | `PATCH` | ❌ Retorna `405 Method Not Allowed` |
@@ -116,7 +115,7 @@ Como o ServerRest é uma API de demonstração sem SRS formal, as seguintes assu
 | `200 OK` | Sucesso genérico | `GET`, `PUT`, `DELETE` |
 | `201 Created` | Recurso criado | `POST` com dados válidos |
 | `400 Bad Request` | Dados inválidos | Campo obrigatório ausente ou inválido |
-| `404 Not Found` | Recurso não encontrado | **Não aplicável** — não provocável via `/usuarios` no ServerRest |
+| `404 Not Found` | Recurso não encontrado | **Não aplicável** — a API retorna `400` para ID inexistente |
 | `405 Method Not Allowed` | Método não suportado | Uso de `PATCH` em `/usuarios/{_id}` |
 
 ### Idempotência observada

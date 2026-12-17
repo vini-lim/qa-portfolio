@@ -58,7 +58,7 @@ principais funcionalidades do sistema se comportem conforme esperado.
 | **Navegador (local)** | Google Chrome v146 |
 | **Navegador (CI/CD)** | Google Chrome (ubuntu-latest) |
 | **Framework** | Cypress v15.12.0 |
-| **Node.js** | v18 |
+| **Node.js** | v22 |
 | **Sistema Operacional** | Windows 11 (local) / Ubuntu (CI/CD) |
 
 ---

@@ -1,7 +1,7 @@
 {
   "info": {
     "_postman_id": "3d60a9d0-140d-43ab-b781-7bad0746dfd4",
-    "name": "ServerRest - Testes de API",
+    "name": "ServeRest - Testes de API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "53095464",
     "_collection_link": "https://go.postman.co/collection/53095464-3d60a9d0-140d-43ab-b781-7bad0746dfd4?source=collection_link"
@@ -39,12 +39,10 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:3000/usuarios",
-          "protocol": "http",
+          "raw": "{{baseUrl}}/usuarios",
           "host": [
-            "localhost"
+            "{{baseUrl}}"
           ],
-          "port": "3000",
           "path": [
             "usuarios"
           ]
@@ -77,7 +75,10 @@
               "    var jsonData = pm.response.json();\r",
               "    pm.expect(jsonData.message).to.equal('Cadastro realizado com sucesso');\r",
               "});\r",
-              ""
+              "",
+              "",
+              "// Guarda o ID para o PUT, o PATCH e o DELETE",
+              "pm.collectionVariables.set(\"userId\", pm.response.json()._id);"
             ],
             "type": "text/javascript",
             "packages": {},
@@ -96,7 +97,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n  \"nome\": \"Teste User\",\r\n  \"email\": \"teste@example.com\",\r\n  \"password\": \"123456\",\r\n  \"administrador\": \"false\"\r\n}\r\n",
+          "raw": "{\r\n  \"nome\": \"Teste User\",\r\n  \"email\": \"teste{{$timestamp}}@example.com\",\r\n  \"password\": \"123456\",\r\n  \"administrador\": \"false\"\r\n}\r\n",
           "options": {
             "raw": {
               "language": "json"
@@ -104,12 +105,10 @@
           }
         },
         "url": {
-          "raw": "http://localhost:3000/usuarios",
-          "protocol": "http",
+          "raw": "{{baseUrl}}/usuarios",
           "host": [
-            "localhost"
+            "{{baseUrl}}"
           ],
-          "port": "3000",
           "path": [
             "usuarios"
           ]
@@ -150,7 +149,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n  \"nome\": \"João Silva Editado\",\r\n  \"email\": \"joao.novo@email.com\",\r\n  \"password\": \"senha123456\",\r\n  \"administrador\": \"false\"\r\n}\r\n",
+          "raw": "{\r\n  \"nome\": \"João Silva Editado\",\r\n  \"email\": \"joao{{$timestamp}}@example.com\",\r\n  \"password\": \"senha123456\",\r\n  \"administrador\": \"false\"\r\n}\r\n",
           "options": {
             "raw": {
               "language": "json"
@@ -158,15 +157,13 @@
           }
         },
         "url": {
-          "raw": "http://localhost:3000/usuarios/xHhvrwmrbvp0OtYV",
-          "protocol": "http",
+          "raw": "{{baseUrl}}/usuarios/{{userId}}",
           "host": [
-            "localhost"
+            "{{baseUrl}}"
           ],
-          "port": "3000",
           "path": [
             "usuarios",
-            "xHhvrwmrbvp0OtYV"
+            "{{userId}}"
           ]
         }
       },
@@ -187,19 +184,31 @@
           }
         },
         "url": {
-          "raw": "http://localhost:3000/usuarios/xHhvrwmrbvp0OtYV",
-          "protocol": "http",
+          "raw": "{{baseUrl}}/usuarios/{{userId}}",
           "host": [
-            "localhost"
+            "{{baseUrl}}"
           ],
-          "port": "3000",
           "path": [
             "usuarios",
-            "xHhvrwmrbvp0OtYV"
+            "{{userId}}"
           ]
         }
       },
-      "response": []
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status é 405 (PATCH não é suportado)\", function () {",
+              "    pm.response.to.have.status(405);",
+              "});",
+              ""
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "DELETE - Deletar Usuário",
@@ -207,25 +216,17 @@
         {
           "listen": "test",
           "script": {
-            "exec": [
-              "pm.test(\"Status é 200 OK\", function () {\r",
-              "    pm.response.to.have.status(200);\r",
-              "});\r",
-              "\r",
-              "pm.test(\"Response tem message\", function () {\r",
-              "    var jsonData = pm.response.json();\r",
-              "    pm.expect(jsonData).to.have.property('message');\r",
-              "});\r",
-              "\r",
-              "pm.test(\"Usuário foi deletado\", function () {\r",
-              "    var jsonData = pm.response.json();\r",
-              "    pm.expect(jsonData.message).to.contain('Excluído');\r",
-              "});\r",
-              ""
-            ],
             "type": "text/javascript",
-            "packages": {},
-            "requests": {}
+            "exec": [
+              "pm.test(\"Status é 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Mensagem: Registro excluído com sucesso\", function () {",
+              "    pm.expect(pm.response.json().message).to.include(\"Registro excluído com sucesso\");",
+              "});",
+              ""
+            ]
           }
         }
       ],
@@ -233,15 +234,13 @@
         "method": "DELETE",
         "header": [],
         "url": {
-          "raw": "http://localhost:3000/usuarios/xHhvrwmrbvp0OtYV",
-          "protocol": "http",
+          "raw": "{{baseUrl}}/usuarios/{{userId}}",
           "host": [
-            "localhost"
+            "{{baseUrl}}"
           ],
-          "port": "3000",
           "path": [
             "usuarios",
-            "xHhvrwmrbvp0OtYV"
+            "{{userId}}"
           ]
         }
       },
@@ -253,25 +252,42 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:3000/usuarios?administrador=true",
-          "protocol": "http",
+          "raw": "{{baseUrl}}/usuarios?administrador=true",
           "host": [
-            "localhost"
+            "{{baseUrl}}"
           ],
-          "port": "3000",
           "path": [
             "usuarios"
           ],
           "query": [
             {
               "key": "administrador",
-              "value": "true",
-              "type": "text"
+              "value": "true"
             }
           ]
         }
       },
-      "response": []
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status é 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Todos os usuários são administradores\", function () {",
+              "    pm.response.json().usuarios.forEach(function (usuario) {",
+              "        pm.expect(usuario.administrador).to.eql(\"true\");",
+              "    });",
+              "});",
+              ""
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "GET - Com Headers Customizados",
@@ -285,18 +301,30 @@
           }
         ],
         "url": {
-          "raw": "http://localhost:3000/usuarios",
-          "protocol": "http",
+          "raw": "{{baseUrl}}/usuarios",
           "host": [
-            "localhost"
+            "{{baseUrl}}"
           ],
-          "port": "3000",
           "path": [
             "usuarios"
           ]
         }
       },
-      "response": []
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status é 200 mesmo com header customizado\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              ""
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "POST - Cadastro Inválido (Sem Email)",
@@ -313,18 +341,34 @@
           }
         },
         "url": {
-          "raw": "http://localhost:3000/usuarios",
-          "protocol": "http",
+          "raw": "{{baseUrl}}/usuarios",
           "host": [
-            "localhost"
+            "{{baseUrl}}"
           ],
-          "port": "3000",
           "path": [
             "usuarios"
           ]
         }
       },
-      "response": []
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status é 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test(\"Erro informa que o email é obrigatório\", function () {",
+              "    pm.expect(pm.response.json().email).to.eql(\"email é obrigatório\");",
+              "});",
+              ""
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "GET - ID Inválido ou Inexistente (400)",
@@ -353,12 +397,10 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:3000/usuarios/OuxuPY0cbmQhpEz2",
-          "protocol": "http",
+          "raw": "{{baseUrl}}/usuarios/OuxuPY0cbmQhpEz2",
           "host": [
-            "localhost"
+            "{{baseUrl}}"
           ],
-          "port": "3000",
           "path": [
             "usuarios",
             "OuxuPY0cbmQhpEz2"
@@ -408,12 +450,10 @@
           }
         },
         "url": {
-          "raw": "http://localhost:3000/usuarios",
-          "protocol": "http",
+          "raw": "{{baseUrl}}/usuarios",
           "host": [
-            "localhost"
+            "{{baseUrl}}"
           ],
-          "port": "3000",
           "path": [
             "usuarios"
           ]
@@ -422,41 +462,14 @@
       "response": []
     }
   ],
-  "event": [
+  "variable": [
     {
-      "listen": "prerequest",
-      "script": {
-        "type": "text/javascript",
-        "packages": {},
-        "requests": {},
-        "exec": [
-          ""
-        ]
-      }
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
     },
     {
-      "listen": "test",
-      "script": {
-        "type": "text/javascript",
-        "packages": {},
-        "requests": {},
-        "exec": [
-          "pm.test(\"Status é 200\", function () {\r",
-          "    pm.response.to.have.status(200);\r",
-          "});\r",
-          "\r",
-          "pm.test(\"Response tem a chave 'usuarios'\", function () {\r",
-          "    var jsonData = pm.response.json();\r",
-          "    pm.expect(jsonData).to.have.property('usuarios');\r",
-          "});\r",
-          "\r",
-          "pm.test(\"Response tem a chave 'quantidade'\", function () {\r",
-          "    var jsonData = pm.response.json();\r",
-          "    pm.expect(jsonData).to.have.property('quantidade');\r",
-          "});\r",
-          ""
-        ]
-      }
+      "key": "userId",
+      "value": ""
     }
   ]
 }
