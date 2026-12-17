@@ -2,7 +2,7 @@
 
 [![Cypress Tests](https://github.com/vini-lim/qa-portfolio/actions/workflows/cypress.yml/badge.svg)](https://github.com/vini-lim/qa-portfolio/actions/workflows/cypress.yml)
 
-QA Júnior com 3 anos de experiência em criação de sites e 1 ano em
+QA Júnior com 4 anos de experiência em criação de sites e 1 ano em
 marketing digital. Aqui estão meus projetos práticos de testes manuais,
 API e automação E2E, do planejamento à documentação de defeitos.
 
@@ -129,3 +129,4 @@ documentação técnica.
 
 - **GitHub:** [github.com/vini-lim](https://github.com/vini-lim)
 - **LinkedIn:** *[LinkedIn Vinicius Lima](https://www.linkedin.com/in/vinicius-lima-1b661b171/)*
+- **E-mail:** viniazvlima@gmail.com
