@@ -99,6 +99,11 @@ Os quatro campos devem exibir mensagem de campo obrigatório.
 **Resultado Obtido:**  
 E-mail, Senha e Confirmação de senha exibem a mensagem. O campo Nome não exibe.
 
+**Evidência:**  
+Print campo Nome sem mensagem de obrigatório:  
+<img width="1757" height="842" alt="bug-003-campo-nome-sem-mensagem" src="https://github.com/user-attachments/assets/24789ebb-e018-433b-90b5-48e2701d3e11" />
+
+
 **Ambiente:**  
 - Navegador: Google Chrome (aba anônima)
 - Sistema: BugBank (https://bugbank.netlify.app)
