@@ -39,9 +39,9 @@ profissional de bug report.
 
 ```
 projeto-1-bugbank/
-├── plano-de-testes.md       ← escopo, critérios e assunções de requisitos
-├── casos-de-teste.md        ← 10 casos de teste com técnica e resultado
-├── relatorio-de-bugs.md     ← 3 bugs documentados com passos e evidências
+├── plano-de-testes.md       ← escopo, critérios, requisitos e premissas
+├── casos-de-teste.md        ← 10 casos de teste e rastreabilidade
+├── relatorio-de-bugs.md     ← 2 bugs e 1 sugestão, com evidências
 └── README.md                ← este arquivo
 ```
 
@@ -53,21 +53,23 @@ projeto-1-bugbank/
 |---|---|
 | Total de casos de teste | 10 |
 | Casos que passaram | 7 |
-| Casos que falharam | 3 |
-| Bugs encontrados | 3 |
+| Casos que falharam | 2 |
+| Casos sem requisito, com sugestão de melhoria | 1 |
+| Bugs encontrados | 2 |
 
 ---
 
 # 🐞 Bugs Encontrados
-
-BUG-001 — Sistema aceita senha com apenas 2 dígitos no cadastro  
-*Severidade: Alta*
 
 BUG-002 — Extrato não exibe o tipo da transação  
 *Severidade: Média*
 
 BUG-003 — Campo Nome em branco não exibe mensagem de obrigatório  
 *Severidade: Baixa*
+
+## 💡 Sugestão de melhoria
+
+MEL-001 (antes BUG-001) — Exigir tamanho mínimo de senha no cadastro
 
 O detalhamento completo de cada bug (passos para reprodução, 
 resultado esperado vs. obtido e evidências) está em 
@@ -77,10 +79,10 @@ resultado esperado vs. obtido e evidências) está em
 
 # 📝 Observação sobre Requisitos
 
-O BugBank não possui documentação formal (SRS). Alguns comportamentos 
-esperados foram definidos por mim com base em boas práticas de mercado. 
-Todas as assunções estão listadas na 
-seção 8 do [`plano-de-testes.md`](./plano-de-testes.md).
+O BugBank publica seus requisitos em
+[bugbank.netlify.app/requirements](https://bugbank.netlify.app/requirements).
+Os casos de teste estão ligados a esses requisitos. O que não tem requisito
+está registrado como premissa ou sugestão de melhoria.
 
 ---
 

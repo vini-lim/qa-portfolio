@@ -1,5 +1,29 @@
 # Casos de teste — BugBank
 
+## Rastreabilidade
+
+Base: [requisitos publicados pelo BugBank](https://bugbank.netlify.app/requirements).
+
+| Caso | Requisito | Observação |
+|---|---|---|
+| CT-001 | Cadastro: exibir número da conta; saldo conforme a opção |  |
+| CT-002 | Sem requisito (premissa) |  |
+| CT-003 | Sem requisito (premissa) | Vira sugestão de melhoria |
+| CT-004 | Cadastro: campos obrigatórios e mensagens | O print do BUG-003 mostra "É campo obrigatório", texto diferente do requisito; a confirmar |
+| CT-005 | Login: usuário válido vai para a home |  |
+| CT-006 | Login: não autorizar usuário inválido |  |
+| CT-007 | Transferência: debitar o valor e exibir mensagem de sucesso |  |
+| CT-008 | Transferência: saldo igual ou maior que o valor |  |
+| CT-009 | Transferência: valor não pode ser zero ou negativo |  |
+| CT-010 | Extrato: data e tipo da transação |  |
+
+**Requisitos ainda sem caso de teste:** senha igual à confirmação; mensagem de
+conta inválida; descrição obrigatória na transferência; conta e dígito só com
+números; redirecionamento ao extrato; mensagem de login com campos vazios;
+saldo, cores e transação sem comentário no extrato.
+
+---
+
 ## CT-001 | Cadastro com dados válidos 🔴
 **Técnica:** EP (dado válido)  
 **Pré-condição:** Estar na tela de cadastro
@@ -45,7 +69,7 @@ Após clicar em "Cadastrar", o sistema exibe uma mensagem orientando a incluir u
 ---
 
 ## CT-003 | Cadastro com senha de 2 dígitos 🔴
-**Técnica:** BVA (dado inválido)  
+**Técnica:** EP (dado inválido)  
 **Pré-condição:** Estar na tela de cadastro.
 
 **Passos:**
@@ -61,7 +85,7 @@ O sistema deve exibir mensagem de erro informando que a senha não atende ao mí
 **Resultado Obtido:**  
 A conta foi criada com sucesso, aceitando uma senha de apenas 2 dígitos.
 
-**Status:** Falhou
+**Status:** Sem requisito. Registrado como sugestão de melhoria (MEL-001).
 
 ---
 
@@ -154,7 +178,7 @@ Após logar na conta Bia, o saldo foi atualizado de R$ 0,00 para R$ 400,00.
 ---
 
 ## CT-008 | Transferência com saldo insuficiente 🔴
-**Técnica:** EP (dado inválido) + BVA  
+**Técnica:** EP (dado inválido)  
 **Pré-condição:** Estar logado na conta Alice com saldo de R$ 600,00
 (após a transferência do CT-007).
 
