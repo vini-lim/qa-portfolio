@@ -12,8 +12,8 @@ API e automação E2E, do planejamento à documentação de defeitos.
 
 ### 📋 [Projeto 1 — Testes Manuais | BugBank](./projeto-1-bugbank)
 
-Testes manuais em uma aplicação bancária fictícia sem documentação
-formal (SRS). Aplicação de técnicas de teste, identificação de bugs
+Testes manuais em uma aplicação bancária fictícia, com rastreabilidade
+contra os [requisitos publicados pela aplicação](https://bugbank.netlify.app/requirements). Aplicação de técnicas de teste, identificação de bugs
 e documentação profissional.
 
 | Item | Detalhe |
@@ -22,7 +22,7 @@ e documentação profissional.
 | **Tipo** | Testes Manuais |
 | **Técnicas** | Equivalence Partitioning, Boundary Value Analysis |
 | **Casos de Teste** | 10 |
-| **Bugs Encontrados** | 3 |
+| **Bugs Encontrados** | 2 (+ 1 sugestão de melhoria) |
 
 ---
 
@@ -84,8 +84,7 @@ documentação técnica.
 - Elaboração de plano de testes com escopo, critérios e riscos
 - Escrita de casos de teste com EP e BVA
 - Reporte de bugs com severidade, prioridade e passos de reprodução
-- Testes de compatibilidade cross-browser
-- Documentação de assunções de requisitos sem SRS formal
+- Rastreabilidade entre casos de teste e requisitos
 - Distinção entre severidade e prioridade de bugs
 
 ### Testes de API
@@ -116,8 +115,8 @@ documentação técnica.
 
 ## 📚 Conhecimentos Aplicados
 
-- **Metodologias:** Scrum, BDD, TDD conceitual
-- **Técnicas:** EP, BVA, Positive/Negative Testing, Smoke Testing
+- **Metodologias:** Scrum, BDD
+- **Técnicas:** EP, BVA, Positive/Negative Testing
 - **Ferramentas:** Postman, Cypress, Jira, Confluence, Git, GitHub
 - **Linguagens:** JavaScript, Gherkin, Markdown
 - **Conceitos:** REST API, HTTP, CI/CD, SPA, Page Object Model

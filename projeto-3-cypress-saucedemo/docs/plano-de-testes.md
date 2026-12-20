@@ -38,8 +38,7 @@ principais funcionalidades do sistema se comportem conforme esperado.
 |---|---|
 | Positive Testing | Login válido, checkout completo, logout |
 | Negative Testing | Senha errada, usuário bloqueado, campos vazios |
-| Equivalence Partitioning | Dados válidos vs inválidos no login e checkout |
-| Boundary Value Analysis | Campos obrigatórios vazios no checkout |
+| Equivalence Partitioning | Dados válidos, inválidos e campos obrigatórios vazios no login e checkout |
 
 ### Tipos de teste
 - Testes funcionais E2E (End-to-End)

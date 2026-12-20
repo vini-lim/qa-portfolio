@@ -37,30 +37,16 @@ de funcionalidade, usabilidade e validação de dados.
 - GitHub para documentação
 - Snipping Tool / Lightshot para evidências (prints)
 
-## 8. Assunções de Requisitos
+## 8. Requisitos e premissas
 
-Como o BugBank não tem documentação formal, alguns comportamentos 
-esperados foram definidos por mim com base em boas práticas de mercado. 
-Abaixo listo o que assumi para cada funcionalidade testada:
+Base: [requisitos publicados pelo BugBank](https://bugbank.netlify.app/requirements).
 
-**Cadastro — Senha**  
-Assumi que o sistema deveria exigir no mínimo 6 caracteres, já que esse 
-é o padrão mínimo adotado pela maioria dos sistemas web hoje em dia.
-
-**Cadastro — E-mail**  
-Assumi que apenas e-mails no formato válido deveriam ser aceitos 
-(ex.: usuario@dominio.com), conforme o padrão RFC 5322.
-
-**Cadastro — Campos obrigatórios**  
-Assumi que nome, e-mail, senha e confirmação de senha são campos 
-obrigatórios, pois são dados essenciais para qualquer cadastro de usuário.
-
-**Transferência — Valor mínimo**  
-Assumi que o sistema não deveria permitir transferências com valor 
-igual a R$ 0,00, por não fazer sentido do ponto de vista de negócio.
-
-**Transferência — Saldo insuficiente**  
-Assumi que uma transferência não deve ser processada quando o saldo 
-da conta de origem for menor do que o valor solicitado.
-
+| Comportamento | Origem |
+|---|---|
+| Nome, e-mail, senha e confirmação obrigatórios | Requisito de Cadastro |
+| Valor de transferência maior que zero | Requisito de Transferência |
+| Transferir só com saldo igual ou maior que o valor | Requisito de Transferência |
+| Extrato com data e tipo da transação | Requisito de Extrato |
+| Senha com no mínimo 6 caracteres | Premissa (não há requisito) |
+| E-mail em formato válido | Premissa (não há requisito) |
 
